@@ -1,0 +1,281 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* CONFIGURAÇÕES GERAIS */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-width: 320px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Archivo', system-ui, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    background-color: #fcf4f1;
+    overflow-x: hidden;
+}
+
+/* CONTAINER PRINCIPAL */
+#faqsContainer {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+/* CABEÇALHO / LATERAL ESQUERDA */
+header {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 40%;
+    height: 100vh;
+    height: 100svh;
+
+    background:
+        radial-gradient(ellipse at 90% 10%, #ff3b16 0%, transparent 50%),
+        radial-gradient(ellipse at 10% 90%, #ff9a32 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 40%, #ff6b1a 0%, transparent 65%),
+        linear-gradient(135deg, #e94b78, #c93774);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    overflow: hidden;
+}
+
+/* GRANULADO */
+header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.35;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#faqsTitulo {
+    width: 100%;
+}
+
+header h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(4rem, 28cqw, 16rem);
+    color: #fff9f7ef;
+    letter-spacing: -0.08em;
+    white-space: nowrap;
+
+    position: absolute;
+    bottom: -0.15em;
+    right: -0.1em;
+
+    margin: 0;
+}
+
+/* LISTA DE PERGUNTAS */
+#faqsPerguntas {
+    width: 60%;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-left: 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+#faqsList {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.7rem, 2vh, 1rem);
+    width: 100%;
+    max-width: 35rem;
+    padding: 0;
+    margin: 0;
+}
+
+/* ITENS */
+#faqsList li {
+    list-style: none;
+    background-color: #fff;
+    border-radius: clamp(1rem, 3vw, 1.5rem);
+    width: 100%;
+    min-width: 0;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 15px rgba(201, 55, 116, 0.08);
+    cursor: pointer;
+}
+
+/* ITEM SELECIONADO */
+#faqsList li.selecionado {
+    background-color: #e94b78;
+    color: #fff9f7;
+}
+
+/* ÍCONE DO ITEM SELECIONADO */
+#faqsList li.selecionado span {
+    background: #fff9f7 !important;
+    color: #e94b78 !important;
+}
+
+/* TÍTULOS */
+#faqsList h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    padding: clamp(0.8rem, 3vw, 1.2rem);
+    margin: 0;
+
+    font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* ÍCONES + E X */
+#faqsList span {
+    background:
+        radial-gradient(ellipse at 10% 90%, #ff9a32 0%, transparent 55%),
+        linear-gradient(135deg, #e94b78, #c93774);
+
+    border-radius: 50%;
+
+    width: 2rem;
+    height: 2rem;
+    min-width: 2rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #fff;
+
+    flex-shrink: 0;
+}
+
+/* PARÁGRAFOS */
+#faqsList p {
+    margin-top: -0.5rem;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* RESPOSTAS FECHADAS */
+.faqResp {
+    display: none;
+    max-height: 0;
+    overflow: hidden;
+
+    padding: 0 clamp(0.8rem, 3vw, 1.2rem);
+    margin: 0;
+
+    transition: max-height 0.5s ease, padding 0.5s ease;
+}
+
+/* RESPOSTAS ABERTAS */
+.faqResp.aberto {
+    display: block;
+    max-height: 500px;
+    padding: 0 clamp(0.8rem, 3vw, 1.2rem) 1.2rem;
+}
+
+@media (min-width: 960px) {
+    #faqsPerguntas {
+        transform: scale(1.2);
+    }
+}
+
+/* CELULARES TABLETS */
+@media (max-width: 960px) {
+
+    /* ESCONDE O HEADER */
+    header {
+        display: none;
+    }
+
+    /* CONTAINER */
+    #faqsContainer {
+        display: block;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100svh;
+    }
+
+    /* PERGUNTAS OCUPAM A TELA TODA */
+    #faqsPerguntas {
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100svh;
+
+        margin: 0;
+        padding: clamp(1rem, 5vw, 2rem);
+
+        align-items: center;
+        justify-content: center;
+    }
+
+    #faqsList {
+        width: 100%;
+        max-width: 37rem;
+        gap: 0.8rem;
+    }
+
+    #faqsList h3 {
+        gap: 0.5rem;
+        font-size: clamp(0.9rem, 4vw, 1.1rem);
+    }
+
+    #faqsList span {
+        width: 1.8rem;
+        height: 1.8rem;
+        min-width: 1.8rem;
+    }
+
+    #faqsList p {
+        font-size: 0.9rem;
+    }
+}
+
+/* CELULARES MUITO ESTREITOS */
+@media (max-width: 360px) {
+
+    #faqsPerguntas {
+        padding: 0.8rem;
+    }
+
+    #faqsList h3 {
+        font-size: 0.9rem;
+        padding: 0.8rem;
+    }
+
+    #faqsList span {
+        width: 1.6rem;
+        height: 1.6rem;
+        min-width: 1.6rem;
+    }
+}
+
+/* TELAS COM POUCA ALTURA */
+@media (max-height: 500px) and (min-width: 601px) {
+
+    #faqsPerguntas {
+        align-items: flex-start;
+        overflow-y: auto;
+    }
+
+    header h1 {
+        font-size: clamp(3rem, 20cqw, 10rem);
+    }
+}
